@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./prueba-tecnica/prueba-tecnica
+    ports:
+      - "8080:8080"
+    container_name: backend-productos
+    networks:
+      - red-productos
+
+  frontend:
+    build: ./frontend-productos
+    ports:
+      - "5173:80"
+    container_name: frontend-productos
+    depends_on:
+      - backend
+    networks:
+      - red-productos
+
+networks:
+  red-productos:
+    driver: bridge
